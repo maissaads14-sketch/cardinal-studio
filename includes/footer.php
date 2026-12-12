@@ -27,7 +27,7 @@ $socials = array_filter(SOCIAL, fn($u) => $u !== '#' && $u !== '');
   </div>
   <div class="wrap ftr__copy"><p>© <?= date('Y') ?> <?= SITE_NAME ?>. Todos los derechos reservados.</p><p>Diseño de interiores y arquitectura en <?= CITY ?>, <?= e(COUNTRY === 'PE' ? 'Perú' : COUNTRY) ?></p></div>
 </footer>
-<a class="wa" href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7a11 11 0 0 1-4.600-4c-.4-.5-1.200-1.600-1.200-3s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.4.600c-.1.200-.3.300-.1.600.7 1.100 1.600 2 2.700 2.500.3.200.5.100.6-.1l.8-1c.2-.2.400-.2.600-.1l1.900.9c.3.1.5.200.5.300.1.200.1.700-.1 1.200Z"/></svg></a>
+<?php include __DIR__ . '/whatsapp.php'; ?>
 <script src="<?= asset('js/main.min.js') ?>" defer></script>
 </body>
 </html>

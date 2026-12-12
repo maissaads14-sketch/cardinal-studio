@@ -47,4 +47,4 @@ include __DIR__ . '/includes/header.php';
 
   <div class="pnav"><a href="<?= BASE ?>/servicios/<?= e($prev['slug']) ?>"><i class="arr arr--l"></i> <?= e($prev['title']) ?></a><a href="<?= BASE ?>/servicios/<?= e($next['slug']) ?>"><?= e($next['title']) ?> <i class="arr"></i></a></div>
 </div></section>
-<?php include __DIR__ . '/includes/footer.php'; ?>
+<?php $wa_service = $s['title']; include __DIR__ . '/includes/footer.php'; ?>

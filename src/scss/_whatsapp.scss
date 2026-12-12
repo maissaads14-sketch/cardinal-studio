@@ -1,0 +1,154 @@
+/* ===========================================================================
+   Chat de WhatsApp
+   Idea de diseño: un mostrador de estudio de arquitectura, no una burbuja verde genérica.
+   Carbón + hueso + bronce (la paleta del sitio), filetes finos y radios mínimos.
+   El verde de WhatsApp solo aparece donde significa algo: "en línea" y el botón que sale a WhatsApp.
+   Responsive: tarjeta flotante desde 600 px · pantalla completa por debajo, probado hasta 270 px.
+   =========================================================================== */
+.wc{
+  --wc-g:#13803f;--wc-g-h:#0f6d36;--wc-on:#34c76f;--wc-off:#8b8277;
+  --wc-edge:clamp(10px,2.4vw,22px);--wc-gap:.75rem;
+  position:fixed;right:max(var(--wc-edge),env(safe-area-inset-right));bottom:max(var(--wc-edge),env(safe-area-inset-bottom));z-index:50;
+  display:flex;flex-direction:column;align-items:flex-end;font:400 1rem/1.45 var(--sans);color:var(--ink)
+}
+.wc *,.wc *::before,.wc *::after{box-sizing:border-box}
+.wc button,.wc input{font-family:inherit}
+.wc [hidden]{display:none!important}
+body.wa-lock{overflow:hidden}
+
+/* ---------- Botón flotante ---------- */
+.wc__fab{position:relative;display:grid;place-items:center;flex:none;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--dark);background-image:var(--grain-d);color:#fff;border:1px solid rgba(226,176,140,.4);box-shadow:var(--shadow-lg);transition:transform .3s var(--ease),background-color .3s,border-color .3s}
+.wc__fab:hover{transform:translateY(-2px);background-color:var(--dark2);border-color:var(--bronze-l)}
+.wc__fab svg{grid-area:1/1;transition:transform .35s var(--ease),opacity .25s}
+.wc__i-x{opacity:0;transform:rotate(-90deg) scale(.6)}
+.is-open .wc__i-x{opacity:1;transform:none}
+.is-open .wc__i-wa{opacity:0;transform:rotate(90deg) scale(.6)}
+.wc__fab:focus-visible{outline-color:var(--bronze-l);outline-offset:4px}
+
+/* Punto de presencia (verde = estamos en horario) */
+.wc__dot{position:absolute;right:-3px;bottom:-3px;width:.8rem;height:.8rem;border-radius:50%;background:var(--wc-off);border:2px solid var(--dark)}
+.wc__dot.is-on{background:var(--wc-on)}
+.wc__dot--fab{right:1px;top:1px;bottom:auto;width:.85rem;height:.85rem}
+
+/* ---------- Aviso (una vez por visita) ---------- */
+.wc__tease{position:absolute;right:calc(3.5rem + var(--wc-gap));bottom:.35rem;display:flex;align-items:stretch;width:max-content;max-width:calc(100vw - var(--wc-edge)*2 - 3.5rem - var(--wc-gap));background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);animation:wc-tease .5s var(--ease) both}
+.wc__tease::after{content:'';position:absolute;right:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;background:var(--paper);border:solid var(--line);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.wc__tease-b{min-height:2.75rem;padding:.55rem .4rem .55rem 1rem;border:0;background:none;color:var(--ink);font:500 .92rem/1.25 var(--sans);text-align:left}
+.wc__tease-b:hover{color:var(--bronze)}
+.wc__tease-x{width:2.5rem;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+.wc__tease-x:hover{color:var(--ink)}
+@media (max-width:419px){.wc__tease{display:none!important}}
+@keyframes wc-tease{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Panel ---------- */
+.wc__panel{
+  position:absolute;right:0;bottom:calc(3.5rem + var(--wc-gap));display:flex;flex-direction:column;overflow:hidden;
+  width:min(24rem,calc(100vw - var(--wc-edge)*2));height:min(41rem,calc(100vh - 3.5rem - var(--wc-gap) - var(--wc-edge) - 8rem));height:min(41rem,calc(100dvh - 3.5rem - var(--wc-gap) - var(--wc-edge) - 8rem));
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow-lg);outline:0;
+  visibility:hidden;opacity:0;transform:translateY(12px) scale(.98);transform-origin:100% 100%;pointer-events:none;
+  transition:opacity .25s var(--ease),transform .32s var(--ease),visibility 0s .32s
+}
+.is-open .wc__panel{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition-delay:0s}
+.no-anim .wc__panel{transition:none}
+
+/* Cabecera */
+.wc__head{flex:none;display:flex;align-items:center;gap:.7rem;padding:.9rem .6rem .9rem 1rem;background-color:var(--dark);background-image:var(--grain-d);color:#fff;box-shadow:inset 0 -1px 0 rgba(226,176,140,.45)}
+.wc__av{position:relative;flex:none;width:2.6rem;height:2.6rem}
+.wc__av img{width:100%;height:100%;border-radius:22%;object-fit:cover}
+.wc__who{flex:1 1 auto;min-width:0}
+.wc__name{margin:0;font:500 1.2rem/1.15 var(--serif);letter-spacing:.005em;overflow-wrap:anywhere}
+.wc__nb{display:block}
+.wc__status{margin:.2rem 0 0;font-size:.78rem;line-height:1.3;color:#cfc5b8}
+.wc__ib{flex:none;width:2.4rem;height:2.4rem;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:#d8cfc3;transition:background-color .2s,color .2s}
+.wc__ib:hover{background:rgba(255,255,255,.12);color:#fff}
+.wc__head :focus-visible,.wc__ib:focus-visible{outline-color:#fff;outline-offset:-2px}
+
+/* Conversación */
+.wc__log{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.5rem;padding:1rem .9rem .8rem;overflow-y:auto;overscroll-behavior:contain;background-color:var(--bone);background-image:var(--grain-l);scrollbar-width:thin;scrollbar-color:#b9ad9e transparent}
+.wc__log:focus-visible{outline-offset:-3px}
+.wc__day{display:flex;align-items:center;gap:.7rem;width:100%;margin:0 0 .3rem;font-size:.74rem;line-height:1;color:var(--muted)}
+.wc__day::before,.wc__day::after{content:'';flex:1;height:1px;background:var(--line)}
+.wc__m{max-width:86%;padding:.55rem .75rem .35rem;border-radius:4px;font-size:.95rem;line-height:1.45;overflow-wrap:anywhere;hyphens:manual;animation:wc-in .25s ease both}
+.wc__m p{margin:0}
+.wc__m--b{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-top-left-radius:0}
+.wc__m--u{align-self:flex-end;background:var(--grad);color:#fff;border-top-right-radius:0}
+.wc__t{display:block;margin-top:.1rem;text-align:right;font-size:.68rem;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
+.wc__m--u .wc__t{color:rgba(255,255,255,.82)}
+@keyframes wc-in{from{opacity:0}to{opacity:1}}
+
+.wc__typing{display:flex;align-items:center;gap:5px;padding:.85rem .9rem}
+.wc__typing i{width:6px;height:6px;border-radius:50%;background:var(--bronze);opacity:.35;animation:wc-dot 1s ease-in-out infinite}
+.wc__typing i:nth-child(2){animation-delay:.15s}.wc__typing i:nth-child(3){animation-delay:.3s}
+@keyframes wc-dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+/* Ficha de la solicitud: lo más memorable del chat. Filetes finos como en un cuadro de planos. */
+.wc__card{align-self:flex-start;width:90%;max-width:100%;padding:.75rem .9rem .3rem;background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--bronze);border-radius:4px;animation:wc-in .25s ease both}
+.wc__card-t{margin:0 0 .35rem;font:500 1.1rem/1.2 var(--serif)}
+.wc__card dl{margin:0}
+.wc__card dl div{display:grid;grid-template-columns:minmax(4.2rem,auto) minmax(0,1fr);gap:.2rem .8rem;padding:.45rem 0;border-top:1px solid var(--line);font-size:.88rem;line-height:1.35}
+.wc__card dt{color:var(--muted)}
+.wc__card dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+
+/* Zona de respuestas */
+.wc__ask{flex:none;display:flex;flex-wrap:wrap;gap:.45rem;max-height:46%;padding:.75rem .9rem;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-top:1px solid var(--line)}
+.wc__ask:empty{display:none}
+.wc__chip{min-height:2.5rem;max-width:100%;padding:.5rem .9rem;border:1px solid var(--bronze);border-radius:3px;background:transparent;color:var(--bronze-d);font:500 .88rem/1.25 var(--sans);text-align:left;overflow-wrap:anywhere;transition:background-color .2s,color .2s}
+.wc__chip:hover{background:var(--bronze);color:#fff}
+.wc__cta{flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:2.9rem;padding:.6rem 1rem;border-radius:3px;background:var(--wc-g);color:#fff;font:500 .95rem/1.2 var(--sans);text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:background-color .2s}
+.wc__cta:hover{background:var(--wc-g-h)}
+.wc__cta svg{flex:none}
+.wc__cta:focus-visible{outline-offset:2px}
+
+/* Campo de texto */
+.wc__form{flex:none;display:flex;gap:.5rem;padding:.65rem .75rem;background:var(--paper);border-top:1px solid var(--line)}
+.wc__ask:not(:empty)+.wc__form{border-top:0;padding-top:0}
+.wc__in{flex:1 1 auto;min-width:0;min-height:2.75rem;padding:.55rem .8rem;border:1px solid rgba(23,20,15,.28);border-radius:3px;background:#fff;color:var(--ink);font-size:max(16px,1rem);line-height:1.3}
+.wc__in::placeholder{color:#7a7167}
+.wc__in:focus{border-color:var(--bronze);outline:2px solid var(--bronze);outline-offset:-1px}
+.wc__send{flex:none;width:2.75rem;display:grid;place-items:center;padding:0;border:0;border-radius:3px;background:var(--grad);color:#fff;font-size:1.05rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.wc__send:hover .arr{transform:translateX(3px)}
+.wc__send:focus-visible{outline-offset:2px}
+
+/* ---------- Pantallas pequeñas: el chat ocupa toda la pantalla ---------- */
+@media (max-width:599px){
+  .wc.is-open{z-index:70}
+  .is-open .wc__fab{visibility:hidden}
+  .wc__panel{position:fixed;left:0;right:0;top:var(--wc-y,0);bottom:auto;width:auto;height:var(--wc-h,100vh);border:0;border-radius:0;box-shadow:none;transform:translateY(24px);padding-bottom:env(safe-area-inset-bottom,0)}
+  .wc__head{padding-top:calc(.8rem + env(safe-area-inset-top,0px));padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(.6rem,env(safe-area-inset-right))}
+  .wc__ib{width:2.75rem;height:2.75rem}
+  .wc__log{padding-inline:max(.9rem,env(safe-area-inset-left)) max(.9rem,env(safe-area-inset-right))}
+  .wc__chip{min-height:2.75rem}
+  .wc__m{max-width:90%}
+  .wc__card{width:100%}
+}
+@media (max-width:599px){@supports (height:100dvh){.wc__panel{height:var(--wc-h,100dvh)}}}
+
+/* ---------- Pantallas muy pequeñas (hasta 270 px) ---------- */
+@media (max-width:380px){
+  .wc__head{gap:.5rem;padding-bottom:.75rem}
+  .wc__av{width:2.2rem;height:2.2rem}
+  .wc__name{font-size:1.08rem}
+  .wc__status{font-size:.72rem}
+  .wc__ib{width:2.5rem;height:2.5rem}
+  .wc__log{gap:.4rem;padding-top:.8rem}
+  .wc__m{max-width:94%;font-size:.92rem}
+  .wc__ask{padding:.6rem .65rem}
+  .wc__chip{flex:1 1 100%;font-size:.86rem}
+  .wc__form{padding:.5rem .65rem}
+}
+@media (max-width:320px){
+  .wc__name{font-size:1rem}
+  .wc__card dl div{grid-template-columns:minmax(0,1fr);gap:0}
+  .wc__card{padding-inline:.7rem}
+  .wc__ib{width:2.25rem;height:2.25rem}
+}
+@media (max-width:599px) and (max-height:430px){   /* móvil horizontal */
+  .wc__head{padding-block:.5rem}
+  .wc__av{width:2rem;height:2rem}
+  .wc__ask{max-height:50%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .wc *,.wc *::before,.wc *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+@media print{.wc{display:none}}

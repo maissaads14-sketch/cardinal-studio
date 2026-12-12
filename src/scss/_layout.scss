@@ -131,6 +131,4 @@
 .ftr__copy p{margin:0}
 @media (min-width:700px){.ftr__copy{padding-bottom:28px}}
 
-/* ===== WhatsApp flotante ===== */
-.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:56px;height:56px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .25s var(--ease),background-color .25s}.wa:hover{transform:scale(1.07);background:#188f48}
 @media (max-width:599px){.cta .btns{flex-direction:column;align-items:stretch}.cta .btns .btn{width:100%}}
