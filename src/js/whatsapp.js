@@ -12,16 +12,9 @@
 
   const $ = (s, r = root) => r.querySelector(s)
   const panel = $('#wa-panel'), log = $('[data-wc-log]'), ask = $('[data-wc-ask]'), form = $('[data-wc-form]')
-<<<<<<< HEAD
-  const input = $('[data-wc-input]'), label = $('[data-wc-label]'), tease = $('[data-wc-tease]'), status = $('[data-wc-status]')
-  const dots = [...root.querySelectorAll('[data-wc-dot]')]
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const modalMQ = matchMedia('(max-width: 599px)')          // en pantallas chicas el chat ocupa toda la pantalla
-=======
   const input = $('[data-wc-input]'), label = $('[data-wc-label]'), tease = $('[data-wc-tease]'), teaseB = $('[data-wc-tease-b]'), status = $('[data-wc-status]')
   const dots = [...root.querySelectorAll('[data-wc-dot]')]
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
->>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
   const KEY = 'cs_wa_v1', TEASE_KEY = 'cs_wa_tease'
 
   /* ---------- Estado (sobrevive a la navegación entre páginas) ---------- */
@@ -220,17 +213,6 @@
     save(); paintAsk(st.ask, had)
   }
 
-<<<<<<< HEAD
-  /* ---------- Abrir / cerrar ---------- */
-  const modal = () => modalMQ.matches
-  const vv = window.visualViewport
-  const fit = () => {                                        // en móvil, el panel sigue al teclado virtual
-    if (S.open && modal() && vv) { root.style.setProperty('--wc-y', vv.offsetTop + 'px'); root.style.setProperty('--wc-h', vv.height + 'px') }
-    else { root.style.removeProperty('--wc-y'); root.style.removeProperty('--wc-h') }
-  }
-  const lock = () => document.body.classList.toggle('wa-lock', S.open && modal())
-  const hideTease = () => { if (tease) tease.hidden = true }
-=======
   /* ---------- Mensajes emergentes junto al botón (rotan mientras el chat está cerrado) ---------- */
   const msgs = Array.isArray(cfg.teasers) ? cfg.teasers.filter(Boolean) : []
   let tTimer = 0, tIdx = 0, tOver = false, tOff = false
@@ -262,22 +244,12 @@
     root.style.setProperty('--wc-vh', vv.height + 'px')
     root.style.setProperty('--wc-b', Math.max(0, innerHeight - vv.height - vv.offsetTop) + 'px')
   }
->>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
 
   function setOpen(v, o = {}) {
     S.open = v
     root.classList.toggle('is-open', v)
     fab.setAttribute('aria-expanded', v)
     fab.setAttribute('aria-label', v ? 'Cerrar el chat de WhatsApp' : 'Abrir el chat de WhatsApp')
-<<<<<<< HEAD
-    panel.setAttribute('aria-modal', v && modal())
-    hideTease(); lock(); fit(); save()
-    if (v) {
-      paintStatus()
-      if (!started) start()
-      if (!o.quiet) requestAnimationFrame(() => (curInput && !form.hidden ? input : panel).focus({ preventScroll: true }))
-    } else if (o.back) fab.focus({ preventScroll: true })
-=======
     fit(); save()
     if (v) {
       tStop(); paintStatus()
@@ -287,7 +259,6 @@
       if (o.back) fab.focus({ preventScroll: true })
       tLater(6000, tShow)
     }
->>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
   }
 
   function start() {
@@ -309,44 +280,15 @@
   root.querySelectorAll('[data-wc-close]').forEach(b => b.addEventListener('click', () => setOpen(false, { back: true })))
   root.querySelectorAll('[data-wc-open]').forEach(b => b.addEventListener('click', () => setOpen(true)))
   $('[data-wc-reset]').addEventListener('click', reset)
-<<<<<<< HEAD
-  tease && $('[data-wc-tease-x]').addEventListener('click', hideTease)
-
-  document.addEventListener('keydown', e => {
-    if (!S.open) return
-    if (e.key === 'Escape' && (modal() || root.contains(document.activeElement))) { e.preventDefault(); setOpen(false, { back: true }) }
-    if (e.key === 'Tab' && modal()) {                         // pantalla completa: el foco no se escapa del chat
-      const f = [...panel.querySelectorAll('button, a[href], input')].filter(x => !x.closest('[hidden]') && x.offsetParent !== null)
-      if (!f.length) return
-      const first = f[0], last = f.at(-1)
-      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus() }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
-    }
-  })
-  modalMQ.addEventListener('change', () => { panel.setAttribute('aria-modal', S.open && modal()); lock(); fit() })
-=======
 
   document.addEventListener('keydown', e => {
     if (S.open && e.key === 'Escape' && root.contains(document.activeElement)) { e.preventDefault(); setOpen(false, { back: true }) }
   })
->>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
   if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit) }
   setInterval(() => !document.hidden && S.open && paintStatus(), 60000)
 
   /* ---------- Arranque ---------- */
   paintStatus()
-<<<<<<< HEAD
-  if (S.open && !modal()) { root.classList.add('no-anim'); setOpen(true, { quiet: true }); requestAnimationFrame(() => root.classList.remove('no-anim')) }
-  else if (S.open) { S.open = false; save() }                 // en móvil no se reabre solo al cambiar de página
-
-  /* Aviso discreto, una sola vez por visita, a los 8 s (solo si hay espacio y el chat sigue cerrado) */
-  let seen = false; try { seen = !!sessionStorage.getItem(TEASE_KEY) } catch (_) {}
-  if (tease && cfg.teaser && !seen && !S.open) setTimeout(() => {
-    if (S.open || document.hidden || innerWidth < 420) return
-    tease.hidden = false; try { sessionStorage.setItem(TEASE_KEY, '1') } catch (_) {}
-  }, 8000)
-=======
   if (S.open) { root.classList.add('no-anim'); setOpen(true, { quiet: true }); requestAnimationFrame(() => root.classList.remove('no-anim')) }
   else tLater(3000, tShow)
->>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
 })()

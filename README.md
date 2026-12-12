@@ -43,19 +43,11 @@ Los logos (todo archivo `logo*` de `src/img`) se copian a `build/img` tal cual, 
 ## Chat de WhatsApp (botón flotante)
 Asistente guiado: el visitante elige servicio, tipo de espacio y distrito, escribe su nombre y un detalle opcional; el chat le muestra una ficha con su solicitud y abre WhatsApp con el mensaje ya redactado. **No envía nada a ningún servidor**: es el visitante quien pulsa «enviar» en WhatsApp.
 - Marcado: `includes/whatsapp.php` (se incluye desde `footer.php`). Estilos: `src/scss/_whatsapp.scss`. Lógica y guion: `src/js/whatsapp.js`.
-<<<<<<< HEAD
-- Datos que se editan en `includes/config.php`: `WHATSAPP`, `HOURS*` (el chat muestra «En línea / Fuera de horario» con hora de Lima), `DISTRICTS`, y las del bloque `WA_*`: `WA_CHAT` (false = botón simple sin chat), `WA_TEASER` (globo de aviso, vacío = sin globo) y `WA_SPACES` (opciones de «tipo de espacio»). Los servicios salen de la base de datos (panel › Servicios).
-- Textos y orden de las preguntas: objeto `STEPS` en `src/js/whatsapp.js` (cada paso = lo que dice el bot + lo que puede responder el visitante).
-- En `servicio.php` el chat sabe qué servicio se está viendo (`$wa_service`) y ofrece pedir propuesta para ese servicio.
-- La conversación se guarda en `sessionStorage`: sigue al cambiar de página y se borra al cerrar la pestaña.
-- Responsive: tarjeta flotante desde 600 px y pantalla completa por debajo (probado desde 270 px); respeta `prefers-reduced-motion`, teclado (Esc cierra, foco atrapado en móvil) y lectores de pantalla (`role="dialog"`, `role="log"`).
-=======
 - Datos que se editan en `includes/config.php`: `WHATSAPP`, `HOURS*` (el chat muestra «En línea / Fuera de horario» con hora de Lima), `DISTRICTS`, y las del bloque `WA_*`: `WA_CHAT` (false = botón simple sin chat), `WA_TEASERS` (mensajes que aparecen y desaparecen junto al botón; `[]` = sin mensajes) y `WA_SPACES` (opciones de «tipo de espacio»). Los servicios salen de la base de datos (panel › Servicios).
 - Textos y orden de las preguntas: objeto `STEPS` en `src/js/whatsapp.js` (cada paso = lo que dice el bot + lo que puede responder el visitante).
 - En `servicio.php` el chat sabe qué servicio se está viendo (`$wa_service`) y ofrece pedir propuesta para ese servicio.
 - La conversación se guarda en `sessionStorage`: sigue al cambiar de página y se borra al cerrar la pestaña.
 - Responsive: tarjeta flotante en todos los tamaños, sin tapar el encabezado (probado desde 270 px); respeta `prefers-reduced-motion`, teclado (Esc cierra, foco atrapado en móvil) y lectores de pantalla (`role="dialog"`, `role="log"`).
->>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
 - Sin JavaScript el botón sigue siendo un enlace normal a WhatsApp.
 
 ## Visor 3D (modelos .glb)
