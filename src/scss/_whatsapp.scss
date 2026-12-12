@@ -44,7 +44,7 @@
 /* ---------- Panel ---------- */
 .wc__panel{
   position:absolute;right:0;bottom:calc(3.5rem + var(--wc-gap));display:flex;flex-direction:column;overflow:hidden;
-  width:min(24rem,calc(100vw - var(--wc-edge)*2));height:min(41rem,calc(var(--wc-vh) - 3.5rem - var(--wc-gap) - var(--wc-edge) - var(--wc-top)));
+  width:min(24rem,calc(100vw - var(--wc-edge)*2));height:min(32rem,calc(var(--wc-vh) - 3.5rem - var(--wc-gap) - var(--wc-edge) - var(--wc-top)));
   background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow-lg);outline:0;
   visibility:hidden;opacity:0;transform:translateY(12px) scale(.98);transform-origin:100% 100%;pointer-events:none;
   transition:opacity .25s var(--ease),transform .32s var(--ease),visibility 0s .32s
@@ -54,7 +54,7 @@
 
 /* Cabecera */
 .wc__head{flex:none;display:flex;align-items:center;gap:.7rem;padding:.5rem 0.5rem .5rem 0.9rem;background-color:var(--dark);background-image:var(--grain-d);color:#fff;box-shadow:inset 0 -1px 0 rgba(226,176,140,.45)}
-.wc__av{position:relative;flex:none;width:2.6rem;height:2.6rem}
+.wc__av{position:relative;flex:none;width:2.4rem;height:2.4rem}
 .wc__av img{width:100%;height:100%;border-radius:22%;object-fit:cover}
 .wc__who{flex:1 1 auto;min-width:0}
 .wc__name{margin:0;font:500 1rem/1.15 var(--serif);letter-spacing:.005em;overflow-wrap:anywhere}
@@ -69,7 +69,7 @@
 .wc__log:focus-visible{outline-offset:-3px}
 .wc__day{display:flex;align-items:center;gap:.7rem;width:100%;margin:0 0 .3rem;font-size:.74rem;line-height:1;color:var(--muted)}
 .wc__day::before,.wc__day::after{content:'';flex:1;height:1px;background:var(--line)}
-.wc__m{max-width:86%;padding:.55rem .75rem .35rem;border-radius:4px;font-size:.95rem;line-height:1.45;overflow-wrap:anywhere;hyphens:manual;animation:wc-in .25s ease both}
+.wc__m{max-width:86%;padding:.55rem .75rem .35rem;border-radius:4px;font-size:.9rem;line-height:1.45;overflow-wrap:anywhere;hyphens:manual;animation:wc-in .25s ease both}
 .wc__m p{margin:0}
 .wc__m--b{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-top-left-radius:0}
 .wc__m--u{align-self:flex-end;background:var(--grad);color:#fff;border-top-right-radius:0}
