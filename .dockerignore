@@ -1,0 +1,7 @@
+node_modules
+.git
+install.php
+src
+gulpfile.js
+package*.json
+README.md

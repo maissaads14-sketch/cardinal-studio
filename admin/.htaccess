@@ -1,0 +1,19 @@
+Options -Indexes
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow"
+Header always set Cache-Control "no-store"
+</IfModule>
+
+# Subida de modelos 3D de hasta 80 MB (mod_php; en hosting con PHP-FPM/CGI se usa admin/.user.ini)
+<IfModule mod_php.c>
+php_value upload_max_filesize 80M
+php_value post_max_size 200M
+php_value max_execution_time 300
+php_value max_input_time 300
+</IfModule>
+<IfModule mod_php7.c>
+php_value upload_max_filesize 80M
+php_value post_max_size 200M
+php_value max_execution_time 300
+php_value max_input_time 300
+</IfModule>

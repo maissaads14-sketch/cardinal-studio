@@ -1,0 +1,76 @@
+/* ==========================================================================
+   MARCOS DE IMAGEN — "lámina de plano": filete interior, esquineros de latón,
+   paspartú y sombra en capas.
+   Solo decoración: no cambia fuentes, tamaños, rejillas ni breakpoints.
+   Para quitarlo todo basta con borrar la línea @use 'frames' en app.scss.
+   ========================================================================== */
+:root{
+  --f-in:10px;                       /* distancia del filete al borde */
+  --f-arm:18px;                      /* largo del esquinero */
+  --f-c:#d9b38c;                     /* latón */
+  --f-hair:rgba(255,255,255,.34);
+  --f-drop:0 1px 2px rgba(20,17,14,.10),0 8px 14px -6px rgba(20,17,14,.22),0 18px 22px -16px rgba(20,17,14,.45);
+  --f-drop-up:0 2px 4px rgba(20,17,14,.12),0 12px 18px -8px rgba(20,17,14,.28),0 24px 26px -18px rgba(20,17,14,.55);
+}
+
+/* ---------- Filete + cuatro esquineros (un solo pseudo-elemento) ---------- */
+.card,.flow__slide,.step__img,.srv__img,.pcard__img,.pdet__cover,.gslide,.mosaic figure,.show__card{position:relative}
+.show__slide .show__card,.flow__slide{position:absolute}   /* conservan su posición original */
+
+.card::before,.flow__slide::before,.step__img::before,.srv__img::before,.pcard__img::before,
+.pdet__cover::before,.gslide::before,.mosaic figure::before,.show__card::before{
+  content:'';position:absolute;inset:var(--f-in);z-index:2;pointer-events:none;
+  border:1px solid var(--f-hair);
+  --g:linear-gradient(var(--f-c),var(--f-c));
+  background:
+    var(--g) left top/var(--f-arm) 2px,var(--g) left top/2px var(--f-arm),
+    var(--g) right top/var(--f-arm) 2px,var(--g) right top/2px var(--f-arm),
+    var(--g) left bottom/var(--f-arm) 2px,var(--g) left bottom/2px var(--f-arm),
+    var(--g) right bottom/var(--f-arm) 2px,var(--g) right bottom/2px var(--f-arm);
+  background-repeat:no-repeat;background-origin:border-box;
+  filter:drop-shadow(0 0 1px rgba(20,17,14,.55));   /* se lee también sobre fotos claras */
+  transition:inset .5s var(--ease),background-size .5s var(--ease),border-color .4s;
+}
+.card:hover::before,.card:focus-visible::before,.flow__slide.is-active:hover::before,
+.step:hover .step__img::before,.srv__img:hover::before,.pcard:hover .pcard__img::before,
+.pdet__cover:hover::before,.gslide:hover::before,.mosaic figure:hover::before,.show__card:hover::before{
+  inset:calc(var(--f-in) + 3px);--f-arm:34px;border-color:rgba(255,255,255,.6);
+}
+
+/* ---------- Servicios del inicio ---------- */
+.card{box-shadow:var(--f-drop)}
+.card:hover{box-shadow:var(--f-drop-up)}
+.card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.card:hover::after,.card:focus-visible::after{transform:scaleX(1)}
+
+/* ---------- Carrusel de proyectos (fondo oscuro) ---------- */
+.flow__slide{box-shadow:0 0 0 1px rgba(226,176,140,.28),0 18px 30px -10px rgba(0,0,0,.6),0 36px 60px -20px rgba(0,0,0,.7)}
+.flow__slide.is-active{box-shadow:0 0 0 1px rgba(226,176,140,.6),0 20px 34px -10px rgba(0,0,0,.65),0 40px 70px -18px rgba(0,0,0,.8)}
+.flow__slide:not(.is-active)::before{opacity:.45}
+
+/* ---------- Proceso y filas de servicios: paspartú ----------
+   Se conservan outline-offset y márgenes originales; solo se pinta el espacio. */
+.step__img{--f-in:7px;--f-arm:12px;outline-color:rgba(143,82,56,.34);box-shadow:0 0 0 .35rem var(--paper),var(--f-drop);transition:box-shadow .4s,outline-color .4s}
+.step:hover .step__img{--f-arm:22px;outline-color:var(--bronze);box-shadow:0 0 0 .35rem var(--paper),var(--f-drop-up)}
+.srv__img{box-shadow:0 0 0 .6rem var(--paper),var(--shadow-lg);outline-color:rgba(143,82,56,.34);transition:opacity .7s var(--ease),transform .7s var(--ease),outline-color .4s}
+.srv__img:hover{outline-color:var(--bronze)}
+.srv__more{left:calc(var(--f-in) + 10px);bottom:calc(var(--f-in) + 10px);z-index:3;box-shadow:inset 3px 0 0 var(--f-c),0 8px 20px -8px rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* ---------- Tarjetas de proyectos (listado y buscador) ---------- */
+.pcard{box-shadow:var(--f-drop)}
+.pcard:hover{border-color:rgba(143,82,56,.45);box-shadow:var(--shadow-lg)}
+.pcard__img::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:var(--grad);transform:scaleX(.16);transform-origin:left;transition:transform .6s var(--ease)}
+.pcard:hover .pcard__img::after{transform:scaleX(1)}
+
+/* ---------- Fotos de detalle: pasarela, portada, mosaico y visor ---------- */
+.gslide,.pdet__cover{box-shadow:var(--f-drop)}
+.mosaic figure{--f-in:8px;--f-arm:14px;box-shadow:var(--f-drop)}
+.mosaic figure:hover{--f-arm:26px}
+.show__card.is-live::before{display:none}   /* no estorbar el visor 3D / 360° */
+
+/* ---------- Tono de las fotos: algo más sobrio en reposo, pleno al pasar ---------- */
+.card__img img,.step__img img,.srv__img img,.pcard__img img,.gslide img,.mosaic img{filter:saturate(.9) contrast(1.03)}
+.card__img img,.step__img img,.pcard__img img,.gslide img,.mosaic img{transition:transform 1s var(--ease),filter .5s}
+.srv__img a img{transition:transform .8s var(--ease),filter .5s}
+.card:hover .card__img img,.step:hover img,.srv__img:hover img,.pcard:hover img,.gslide:hover img,.mosaic figure:hover img{filter:none}
+.ph{box-shadow:inset 0 0 70px rgba(20,12,6,.3)}   /* profundidad en casilleros sin foto */

@@ -1,0 +1,87 @@
+/* ==========================================================================
+   PORTADA — plano de interior que se dibuja solo
+   SVG inline (includes/hero-draw.svg): sin imágenes ni JS, ~6 KB comprimido.
+   Tres niveles:  > 890 px (escritorio)  ·  551–890 px  ·  280–550 px
+   ========================================================================== */
+
+/* ---------- animación ---------- */
+.hero__bg{contain:paint}
+.hd path{stroke-linejoin:round}
+.hd .l,.hd .b,.hd .t,.hd .c,.hd .w{fill:none;stroke-dasharray:1;animation:hd-draw 1.4s var(--ease) var(--d,0s) both}
+.hd .l{stroke:var(--bone);opacity:.85}
+.hd .b{stroke:var(--bone);opacity:.95}
+.hd .t{stroke:var(--bone);opacity:.5}
+.hd .c{stroke:#c9775a;opacity:.55}
+.hd .w{stroke:#f0b57a;opacity:.9}            /* luz LED del cielo raso */
+.hd .f{animation:hd-fade 1.3s ease var(--d,0s) both}   /* colores: aparecen después del trazo */
+.hd .tx{fill:var(--bone);opacity:.6;font:500 15px var(--sans);letter-spacing:.14em;animation:hd-fade 1.2s ease var(--d,0s) both}
+@for $i from 0 through 30 {
+    .hd .d#{$i} {
+        --d: #{$i * 0.15}s;
+    }
+}
+
+@keyframes hd-draw {
+    0% {
+        stroke-dashoffset: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+.draw-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: hd-draw 2s ease forwards;
+}
+@keyframes hd-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hd path,.hd text{animation:none!important}}
+
+/* grosor de línea según el tamaño real del dibujo en pantalla */
+.hd .l{stroke-width:1.7}.hd .b{stroke-width:2.6}.hd .t{stroke-width:1}.hd .c{stroke-width:1.1}.hd .w{stroke-width:1.8}
+
+/* ---------- ESCRITORIO (> 890 px): texto a la izquierda, dibujo completo a la derecha ---------- */
+.hero{min-height:clamp(34rem,84svh,34rem);padding:0}
+.hero__bg{position:absolute;inset:0;z-index:-2}
+.hero__bg .hd{position:absolute;top:0;right:0;width:min(62%,62rem);height:100%;max-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%);mask-image:linear-gradient(90deg,transparent 0,#000 20%)}
+.hero::before{background:linear-gradient(90deg,rgba(20,16,13,.92),rgba(20,16,13,.5) 40%,rgba(20,16,13,0) 62%)}
+.hero__in{padding-block:clamp(72px,8vw,128px) clamp(72px,10vw,160px);padding-right:20%}
+.hero h1{font-size:clamp(2.8rem,3.6vw + 0.8rem,3.9rem);max-width:9em;line-height:1}
+.hero .lead{max-width:24em;font-size:clamp(1.05rem,.5vw + .9rem,1.25rem)}
+.hero .btns{margin-top:2.2rem}
+.hero .scroll{display:none}
+
+@media (max-width:1299px){
+  .hd .l{stroke-width:2.3}.hd .b{stroke-width:3.4}.hd .t{stroke-width:1.4}.hd .c{stroke-width:1.5}.hd .w{stroke-width:2.4}
+}
+
+/* ---------- TABLET (551–890 px): texto arriba, dibujo completo debajo ---------- */
+@media (max-width:890px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+  .hero::before{display:none}
+  .hero__in{order:1;padding:clamp(28px,5vw,40px) 0 0}
+  .hero__bg{order:2;position:relative;inset:auto;z-index:auto;width:100%;aspect-ratio:1600/640;margin-top:clamp(14px,2.4vw,24px)}
+  .hero__bg .hd{inset:0;width:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(180deg,transparent 0,#000 14%)}
+  .hero h1{font-size:clamp(2.2rem,3.6vw + .6rem,3.2rem);max-width:12em}
+  .hero .lead{max-width:34em}
+  .hd .tx,.hd .c{display:none}
+}
+
+/* ---------- CELULAR (550 → 280 px): botones en columna, trazos más gruesos ---------- */
+@media (max-width:550px){
+  .hero__in{padding-top:30px}
+  .hero .eyebrow{font-size:.7rem;letter-spacing:.06em;margin-bottom:.9rem;justify-content: center;}
+  .hero h1{font-size:clamp(2rem,8vw + .2rem,2.5rem);line-height:1.08;text-align: center;}
+  .hero .lead{font-size:1.05rem;margin-top:.8rem;text-align: center}
+  .hero .btns{flex-direction:column;align-items:stretch;gap:10px;margin-top:1.2rem}
+  .hero .btn{width:100%;font-size: 0.9rem;min-height: 41px;padding: .8em 1.7em;}
+  .phero h1{text-align: center;}
+  .phero .lead{text-align: center;line-height: 1.4;}
+  .hd .l{stroke-width:3.8}.hd .b{stroke-width:5.4}.hd .t{stroke-width:2.2}.hd .w{stroke-width:4}
+  .hd .x{display:none}                       /* se quitan detalles finos: piso, listones, rayado */
+  .eyebrow{justify-content: center;}
+  .eyebrow::before{width: 1em;}
+  .cta h2{text-align: center;}
+  .cta p{text-align: center;letter-spacing: 0em;gap: .3em;line-height: 1.4;}
+}

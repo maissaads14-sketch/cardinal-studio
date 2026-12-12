@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="b" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" width="1856.31" height="398.18" viewBox="0 0 1856.31 398.18">
+  <g id="c" data-name="Capa 1">
+    <g>
+      <rect x="10.09" y="182.87" width="48.91" height="48.77" transform="translate(-136.24 84.86) rotate(-44.91)"/>
+      <rect x="239.22" y="182.87" width="48.91" height="48.77" transform="translate(-69.39 246.62) rotate(-44.91)"/>
+      <rect x="124.65" y="297.39" width="48.91" height="48.77" transform="translate(-183.66 199.15) rotate(-44.91)"/>
+      <rect x="124.41" y="68.99" width="47.49" height="47.49" transform="translate(-22.17 131.96) rotate(-45.01)" fill="#91573f"/>
+    </g>
+    <g>
+      <text transform="translate(799.36 373.95)" fill="#242422" font-family="Montserrat-Medium, Montserrat" font-size="83.55" font-weight="500" letter-spacing=".78em"><tspan x="0" y="0">STUDIO</tspan></text>
+      <text transform="translate(391.27 229.98)" fill="#242422" font-family="CasagrandeDeco-Bold, &apos;Casagrande Deco&apos;" font-size="270.56" font-weight="700" letter-spacing=".04em"><tspan x="0" y="0">C</tspan></text>
+      <text transform="translate(808.12 229.98)" fill="#242422" font-family="CasagrandeDeco-Bold, &apos;Casagrande Deco&apos;" font-size="270.56" font-weight="700" letter-spacing=".04em"><tspan x="0" y="0">RDIN</tspan></text>
+      <text transform="translate(1710.75 229.98)" fill="#242422" font-family="CasagrandeDeco-Bold, &apos;Casagrande Deco&apos;" font-size="270.56" font-weight="700" letter-spacing=".04em"><tspan x="0" y="0">L</tspan></text>
+      <path d="M611.84,229.98c23.25-56.64,46.49-113.28,69.74-169.92-2.34-6.49-4.69-12.98-7.03-19.48,14.43,0,28.85-.02,43.28-.02,23.66,63.14,47.32,126.28,70.98,189.42h-45.27c-18.39-50.54-36.77-101.08-55.16-151.62-18.53,50.54-37.06,101.08-55.59,151.62h-20.95Z" fill="#91573f"/>
+      <path d="M1516.93,229.98c23.25-56.64,46.49-113.28,69.74-169.92-2.34-6.49-4.69-12.98-7.03-19.48,14.43,0,28.85-.02,43.28-.02,23.66,63.14,47.32,126.28,70.98,189.42h-45.27c-18.39-50.54-36.77-101.08-55.16-151.62-18.53,50.54-37.06,101.08-55.59,151.62h-20.95Z" fill="#91573f"/>
+      <rect x="399.39" y="340.15" width="355.4" height="11.59" fill="#242422"/>
+      <rect x="1498.2" y="340.15" width="355.4" height="11.59" fill="#242422"/>
+    </g>
+  </g>
+</svg>
