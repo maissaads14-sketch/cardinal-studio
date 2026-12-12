@@ -33,7 +33,11 @@ const CITY        = 'Lima';
 
 /* ---------- Chat de WhatsApp (botón flotante) ---------- */
 const WA_CHAT     = true;                        // false = vuelve a un botón simple que abre WhatsApp, sin chat
+<<<<<<< HEAD
 const WA_TEASER   = '¿Hablamos de tu proyecto?'; // globo que aparece una vez por visita (pon '' para quitarlo)
+=======
+const WA_TEASERS  = ['Chat en línea', 'Asesoría gratis', 'Cotiza tu proyecto', '¿Remodelamos tu espacio?', 'Escríbenos por WhatsApp']; // mensajes que aparecen y desaparecen junto al botón (array vacío [] = sin mensajes)
+>>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
 const WA_SPACES   = ['Oficina', 'Local comercial', 'Restaurante u hotel', 'Vivienda', 'Otro']; // opciones de "tipo de espacio"
 
 const MODEL_UNIT  = 'm';                         // unidad de los .glb para el visor 3D y la herramienta Medir: 'm' (estándar glTF), 'cm' o 'mm'

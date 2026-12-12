@@ -3,18 +3,32 @@
    Idea de diseño: un mostrador de estudio de arquitectura, no una burbuja verde genérica.
    Carbón + hueso + bronce (la paleta del sitio), filetes finos y radios mínimos.
    El verde de WhatsApp solo aparece donde significa algo: "en línea" y el botón que sale a WhatsApp.
+<<<<<<< HEAD
    Responsive: tarjeta flotante desde 600 px · pantalla completa por debajo, probado hasta 270 px.
    =========================================================================== */
 .wc{
   --wc-g:#13803f;--wc-g-h:#0f6d36;--wc-on:#34c76f;--wc-off:#8b8277;
   --wc-edge:clamp(10px,2.4vw,22px);--wc-gap:.75rem;
   position:fixed;right:max(var(--wc-edge),env(safe-area-inset-right));bottom:max(var(--wc-edge),env(safe-area-inset-bottom));z-index:50;
+=======
+   Responsive: tarjeta flotante en todos los tamaños, probada hasta 270 px.
+   =========================================================================== */
+.wc{
+  --wc-g:#13803f;--wc-g-h:#0f6d36;--wc-on:#34c76f;--wc-off:#8b8277;
+  --wc-edge:clamp(10px,2.4vw,22px);--wc-gap:.75rem;--wc-vh:100vh;--wc-top:6rem;
+  position:fixed;right:max(var(--wc-edge),env(safe-area-inset-right));bottom:calc(max(var(--wc-edge),env(safe-area-inset-bottom)) + var(--wc-b,0px));z-index:50;
+>>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
   display:flex;flex-direction:column;align-items:flex-end;font:400 1rem/1.45 var(--sans);color:var(--ink)
 }
 .wc *,.wc *::before,.wc *::after{box-sizing:border-box}
 .wc button,.wc input{font-family:inherit}
 .wc [hidden]{display:none!important}
+<<<<<<< HEAD
 body.wa-lock{overflow:hidden}
+=======
+@supports (height:100dvh){.wc{--wc-vh:100dvh}}
+@media (min-width:1024px){.wc{--wc-top:8rem}}   /* escritorio: deja libre la barra superior y el encabezado del sitio */
+>>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
 
 /* ---------- Botón flotante ---------- */
 .wc__fab{position:relative;display:grid;place-items:center;flex:none;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--dark);background-image:var(--grain-d);color:#fff;border:1px solid rgba(226,176,140,.4);box-shadow:var(--shadow-lg);transition:transform .3s var(--ease),background-color .3s,border-color .3s}
@@ -31,19 +45,31 @@ body.wa-lock{overflow:hidden}
 .wc__dot--fab{right:1px;top:1px;bottom:auto;width:.85rem;height:.85rem}
 
 /* ---------- Aviso (una vez por visita) ---------- */
+<<<<<<< HEAD
 .wc__tease{position:absolute;right:calc(3.5rem + var(--wc-gap));bottom:.35rem;display:flex;align-items:stretch;width:max-content;max-width:calc(100vw - var(--wc-edge)*2 - 3.5rem - var(--wc-gap));background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);animation:wc-tease .5s var(--ease) both}
+=======
+.wc__tease{position:absolute;right:calc(3.5rem + var(--wc-gap));bottom:.35rem;display:flex;align-items:stretch;width:max-content;max-width:calc(100vw - var(--wc-edge)*2 - 3.5rem - var(--wc-gap));background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);transition:opacity .25s,transform .25s var(--ease);animation:wc-tease .45s var(--ease) backwards}
+.wc__tease.is-out{opacity:0;transform:translateX(8px)}
+>>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
 .wc__tease::after{content:'';position:absolute;right:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;background:var(--paper);border:solid var(--line);border-width:1px 1px 0 0;transform:rotate(45deg)}
 .wc__tease-b{min-height:2.75rem;padding:.55rem .4rem .55rem 1rem;border:0;background:none;color:var(--ink);font:500 .92rem/1.25 var(--sans);text-align:left}
 .wc__tease-b:hover{color:var(--bronze)}
 .wc__tease-x{width:2.5rem;border:0;background:none;color:var(--muted);display:grid;place-items:center}
 .wc__tease-x:hover{color:var(--ink)}
+<<<<<<< HEAD
 @media (max-width:419px){.wc__tease{display:none!important}}
+=======
+>>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
 @keyframes wc-tease{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
 
 /* ---------- Panel ---------- */
 .wc__panel{
   position:absolute;right:0;bottom:calc(3.5rem + var(--wc-gap));display:flex;flex-direction:column;overflow:hidden;
+<<<<<<< HEAD
   width:min(24rem,calc(100vw - var(--wc-edge)*2));height:min(41rem,calc(100vh - 3.5rem - var(--wc-gap) - var(--wc-edge) - 8rem));height:min(41rem,calc(100dvh - 3.5rem - var(--wc-gap) - var(--wc-edge) - 8rem));
+=======
+  width:min(24rem,calc(100vw - var(--wc-edge)*2));height:min(41rem,calc(var(--wc-vh) - 3.5rem - var(--wc-gap) - var(--wc-edge) - var(--wc-top)));
+>>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
   background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow-lg);outline:0;
   visibility:hidden;opacity:0;transform:translateY(12px) scale(.98);transform-origin:100% 100%;pointer-events:none;
   transition:opacity .25s var(--ease),transform .32s var(--ease),visibility 0s .32s
@@ -109,6 +135,7 @@ body.wa-lock{overflow:hidden}
 .wc__send:hover .arr{transform:translateX(3px)}
 .wc__send:focus-visible{outline-offset:2px}
 
+<<<<<<< HEAD
 /* ---------- Pantallas pequeñas: el chat ocupa toda la pantalla ---------- */
 @media (max-width:599px){
   .wc.is-open{z-index:70}
@@ -122,6 +149,13 @@ body.wa-lock{overflow:hidden}
   .wc__card{width:100%}
 }
 @media (max-width:599px){@supports (height:100dvh){.wc__panel{height:var(--wc-h,100dvh)}}}
+=======
+/* ---------- Pantallas pequeñas: misma tarjeta, con controles más cómodos al tacto ---------- */
+@media (max-width:599px){
+  .wc__chip{min-height:2.75rem}
+  .wc__ib{width:2.6rem;height:2.6rem}
+}
+>>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
 
 /* ---------- Pantallas muy pequeñas (hasta 270 px) ---------- */
 @media (max-width:380px){
@@ -135,6 +169,11 @@ body.wa-lock{overflow:hidden}
   .wc__ask{padding:.6rem .65rem}
   .wc__chip{flex:1 1 100%;font-size:.86rem}
   .wc__form{padding:.5rem .65rem}
+<<<<<<< HEAD
+=======
+  .wc__tease-b{padding:.45rem .2rem .45rem .75rem;font-size:.86rem}
+  .wc__tease-x{width:2rem}
+>>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
 }
 @media (max-width:320px){
   .wc__name{font-size:1rem}
@@ -142,7 +181,11 @@ body.wa-lock{overflow:hidden}
   .wc__card{padding-inline:.7rem}
   .wc__ib{width:2.25rem;height:2.25rem}
 }
+<<<<<<< HEAD
 @media (max-width:599px) and (max-height:430px){   /* móvil horizontal */
+=======
+@media (max-height:430px){   /* móvil horizontal */
+>>>>>>> 5257fc3 (Chat WhatsApp: tarjeta compacta y mensajes emergentes)
   .wc__head{padding-block:.5rem}
   .wc__av{width:2rem;height:2rem}
   .wc__ask{max-height:50%}
