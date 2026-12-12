@@ -59,7 +59,7 @@
 .wc__who{flex:1 1 auto;min-width:0}
 .wc__name{margin:0;font:500 1rem/1.15 var(--serif);letter-spacing:.005em;overflow-wrap:anywhere}
 .wc__nb{display:block}
-.wc__status{margin:.2rem 0 0;font-size:.78rem;line-height:1.3;color:#cfc5b8}
+.wc__status{margin:.2rem 0 0;font-size:.69rem;line-height:1.3;color:#cfc5b8}
 .wc__ib{flex:none;width:2.4rem;height:2.4rem;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:#d8cfc3;transition:background-color .2s,color .2s}
 .wc__ib:hover{background:rgba(255,255,255,.12);color:#fff}
 .wc__head :focus-visible,.wc__ib:focus-visible{outline-color:#fff;outline-offset:-2px}
@@ -93,7 +93,7 @@
 /* Zona de respuestas */
 .wc__ask{flex:none;display:flex;flex-wrap:wrap;gap:.45rem;max-height:46%;padding:.75rem .9rem;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-top:1px solid var(--line)}
 .wc__ask:empty{display:none}
-.wc__chip{min-height:2.5rem;max-width:100%;padding:.5rem .9rem;border:1px solid var(--bronze);border-radius:3px;background:transparent;color:var(--bronze-d);font:500 .88rem/1.25 var(--sans);text-align:left;overflow-wrap:anywhere;transition:background-color .2s,color .2s}
+.wc__chip{min-height:2.5rem;max-width:100%;padding:.2rem 0.5rem;border:1px solid var(--bronze);border-radius:3px;background:transparent;color:var(--bronze-d);font:500 .88rem/1.25 var(--sans);text-align:left;overflow-wrap:anywhere;transition:background-color .2s,color .2s}
 .wc__chip:hover{background:var(--bronze);color:#fff}
 .wc__cta{flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:2.9rem;padding:.6rem 1rem;border-radius:3px;background:var(--wc-g);color:#fff;font:500 .95rem/1.2 var(--sans);text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:background-color .2s}
 .wc__cta:hover{background:var(--wc-g-h)}
@@ -112,7 +112,7 @@
 
 /* ---------- Pantallas pequeñas: misma tarjeta, con controles más cómodos al tacto ---------- */
 @media (max-width:599px){
-  .wc__chip{min-height:2.75rem}
+  .wc__chip{min-height:2.2rem}
   .wc__ib{width:2.6rem;height:2.6rem}
 }
 
